@@ -104,7 +104,7 @@ def call_openrouter(messages, retries=3):
             start_time = time.time()
 
             payload = {
-                "model":"mistralai/mistral-7b-instruct",
+                "model": "openai/gpt-3.5-turbo",
                 "messages": messages,
                 "temperature": 0.7,
                 "max_tokens": 300
@@ -119,7 +119,9 @@ def call_openrouter(messages, retries=3):
                 reply = data["choices"][0]["message"]["content"]
 
                 logging.info(f"Success | Latency: {latency}s")
-
+                print(response.status_code)
+                print(response.text)
+                
                 return reply
 
             elif response.status_code in [429, 500]:
@@ -132,10 +134,8 @@ def call_openrouter(messages, retries=3):
                 raise HTTPException(status_code=500, detail=response.text)
 
         except Exception as e:
-            logging.error(f"Exception: {str(e)}")
-            if attempt == retries - 1:
-                raise HTTPException(status_code=500, detail=str(e))
-            time.sleep(2)
+         print("DEBUG ERROR:", str(e))
+    raise
 
 # ----------------------
 # Text Generation
